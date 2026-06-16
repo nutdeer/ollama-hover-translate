@@ -1,0 +1,99 @@
+{
+  "name": "ollama-hover-translate",
+  "displayName": "Ollama Hover Translate",
+  "description": "Translate the word or selected text under the cursor with a local Ollama model.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:ollamaHoverTranslate.translateSelection",
+    "onCommand:ollamaHoverTranslate.replaceLastHover"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ollamaHoverTranslate.translateSelection",
+        "title": "Ollama Hover Translate: Translate Selection"
+      },
+      {
+        "command": "ollamaHoverTranslate.replaceLastHover",
+        "title": "Ollama Hover Translate: Replace Hovered Text"
+      }
+    ],
+    "configuration": {
+      "title": "Ollama Hover Translate",
+      "properties": {
+        "ollamaHoverTranslate.endpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434/api/generate",
+          "description": "Ollama generate API endpoint."
+        },
+        "ollamaHoverTranslate.model": {
+          "type": "string",
+          "default": "phi3",
+          "description": "Ollama model name."
+        },
+        "ollamaHoverTranslate.timeoutMs": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 1000,
+          "description": "Maximum time to wait for Ollama translation."
+        },
+        "ollamaHoverTranslate.autoStartOllama": {
+          "type": "boolean",
+          "default": true,
+          "description": "Try to start `ollama serve` automatically when the local endpoint is unavailable."
+        },
+        "ollamaHoverTranslate.ollamaCommand": {
+          "type": "string",
+          "default": "ollama",
+          "description": "Command used to start Ollama."
+        },
+        "ollamaHoverTranslate.domainHint": {
+          "type": "string",
+          "default": "computer science, artificial intelligence, robotics, UAV path planning",
+          "description": "Domain hint sent to the model for terminology disambiguation."
+        },
+        "ollamaHoverTranslate.maxTextLength": {
+          "type": "number",
+          "default": 120,
+          "minimum": 1,
+          "description": "Maximum selected or hovered text length to translate."
+        },
+        "ollamaHoverTranslate.autoShowHoverOnSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show the VS Code hover after selecting text."
+        },
+        "ollamaHoverTranslate.enabledLanguages": {
+          "type": "array",
+          "default": [
+            "*"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Language IDs where hover translation is enabled. Use * for all languages."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.6.0",
+    "typescript": "^5.8.3"
+  }
+}
